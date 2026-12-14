@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Web Search helps you explore the web, discover sources and get concise topic overviews.">
+<title>Web Search</title>
+<style>
+:root{color-scheme:light;--bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#687386;--line:#e5eaf1;--blue:#2867e8;--soft:#edf3ff;--shadow:0 16px 50px #1c315012}
+[data-theme=dark]{color-scheme:dark;--bg:#101521;--panel:#192232;--ink:#edf2fb;--muted:#a3afc2;--line:#303c50;--blue:#8bb2ff;--soft:#253653;--shadow:0 16px 50px #0004}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.8px;display:flex;align-items:center;gap:10px}.mark{width:31px;height:31px;border-radius:10px;background:linear-gradient(135deg,#2867e8,#6c9cff);display:grid;place-items:center;color:white;font-weight:900}
+.actions{display:flex;gap:10px;align-items:center}button,.tab{cursor:pointer;border:0;font:inherit}.iconbtn{background:transparent;color:var(--muted);padding:9px 12px;border-radius:10px}.iconbtn:hover{background:var(--soft);color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:clamp(50px,10vh,110px) 22px 70px}.hero{text-align:center;margin-bottom:30px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,64px);line-height:1.08;letter-spacing:-3px;margin:13px 0 12px}.hero p{color:var(--muted);font-size:17px;margin:0}
+.searchbox{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:9px 10px 9px 19px;box-shadow:var(--shadow);max-width:760px;margin:28px auto 18px}.searchbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px #2867e81c}.searchbox input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:9px 0}.searchbox input::placeholder{color:var(--muted)}.go{background:var(--blue);color:white;padding:12px 21px;border-radius:12px;font-weight:700}.go:hover{filter:brightness(1.08)}
+.tabs{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:20px auto 34px}.tab{padding:9px 16px;border-radius:999px;color:var(--muted);background:transparent;font-weight:650}.tab.active{background:var(--soft);color:var(--blue)}
+.hint{text-align:center;color:var(--muted);font-size:13px}.chips{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:7px 12px;cursor:pointer}.chip:hover{border-color:var(--blue);color:var(--blue)}
+#results{max-width:790px;margin:35px auto 0}.resulthead{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;color:var(--muted);font-size:13px}.result{padding:18px 0;border-bottom:1px solid var(--line)}.result a{color:var(--blue);text-decoration:none;font-size:18px;font-weight:700}.result a:hover{text-decoration:underline}.url{font-size:12px;color:var(--muted);margin:3px 0 6px;overflow-wrap:anywhere}.result p{margin:0;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}.panel h2{font-size:19px;margin:0 0 9px}.notice{color:var(--muted);font-size:13px}.loading{color:var(--muted);padding:24px 0}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 20px;border-top:1px solid var(--line)}
+@media(max-width:560px){header{height:62px}.brand{font-size:18px}.hero h1{letter-spacing:-2px}.searchbox{border-radius:15px;padding-left:13px}.go{padding:11px 15px}.tabs{gap:2px}.tab{padding:8px 12px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark">W</span> Web Search</div><div class="actions"><button class="iconbtn" id="theme" aria-label="Toggle dark mode">☾ Theme</button></div></header>
+<main>
+<section class="hero" id="hero"><div class="eyebrow">Explore beyond the obvious</div><h1>Search the web.<br><span style="color:var(--blue)">Understand more.</span></h1><p>Discover useful pages, explore topics and follow the sources.</p></section>
+<form class="searchbox" id="searchForm"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="What do you want to know?" autocomplete="off" aria-label="Search the web"><button class="go" type="submit">Search</button></form>
+<nav class="tabs" aria-label="Search types"><button class="tab active" data-mode="web">Web</button><button class="tab" data-mode="ai">AI overview</button><button class="tab" data-mode="images">Images</button><button class="tab" data-mode="news">News</button></nav>
+<div class="hint" id="hint">Search across the web or try a topic</div>
+<div class="chips" id="chips"><button class="chip">Latest space discoveries</button><button class="chip">How do volcanoes form?</button><button class="chip">Best coding languages to learn</button></div>
+<section id="results" aria-live="polite"></section>
+</main>
+<footer>Web Search · A search experience for exploring public information.<br>Search coverage depends on the providers and sources available.</footer>
+<script>
+const $=s=>document.querySelector(s);let mode='web';
+$('#theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('#theme').textContent=dark?'☀ Light':'☾ Theme';});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;$('#hint').textContent=mode==='web'?'Search the web or explore related topics':mode==='ai'?'Get a concise topic overview with links to sources':'Search '+mode+' across the web';}));
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ $('#query').value=b.textContent;runSearch();}));
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();runSearch();});
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function runSearch(){const q=$('#query').value.trim();if(!q)return;$('#hero').classList.add('hidden');$('#chips').classList.add('hidden');const out=$('#results');out.innerHTML='<div class="loading">Finding useful sources…</div>';
+if(mode==='images'){out.innerHTML='<div class="panel"><h2>Image results</h2><p>Open image search for <b>'+esc(q)+'</b> in a new tab.</p><a class="go" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q)+'">View image results ↗</a></div>';return;}
+if(mode==='news'){out.innerHTML='<div class="panel"><h2>News results</h2><p>Open current news results for <b>'+esc(q)+'</b>.</p><a class="go" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=nws&q='+encodeURIComponent(q)+'">View news results ↗</a></div>';return;}
+if(mode==='web'){out.innerHTML='<div class="resulthead">Web search <span>Results open in a new tab</span></div><div class="panel"><h2>Search the wider web</h2><p>Search results for <b>'+esc(q)+'</b> are provided by DuckDuckGo.</p><p style="margin-top:14px"><a class="go" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://duckduckgo.com/?q='+encodeURIComponent(q)+'">Open web results ↗</a></p></div><div class="panel"><h2>Explore a reference source</h2><p>Wikipedia can provide useful background, but it is not a complete index of the web.</p><a href="https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(q)+'" target="_blank" rel="noopener">Search Wikipedia ↗</a></div>';return;}
+out.innerHTML='<div class="loading">Building a source-based topic overview…</div>';
+fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=6& prop=extracts&exintro=1&explaintext=1&exsentences=3&format=json&origin=*'.replace('& prop','&prop'))
+.then(r=>{if(!r.ok)throw Error('Search provider unavailable');return r.json()})
+.then(data=>{const pages=Object.values(data.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));if(!pages.length){out.innerHTML='<div class="panel"><h2>No reference articles found</h2><p>Try a different search, or use Web to search the wider internet.</p></div>';return;}out.innerHTML='<div class="panel"><h2>Topic overview</h2><p>This is a quick overview assembled from encyclopedia extracts, not a generated AI answer. Check the linked sources and compare them with other websites.</p></div>'+pages.map(p=>'<article class="result"><a target="_blank" rel="noopener" href="https://en.wikipedia.org/?curid='+encodeURIComponent(p.pageid)+'">'+esc(p.title)+'</a><div class="url">wikipedia.org</div><p>'+esc(p.extract||'Open the article to read more.')+'</p></article>').join('');})
+.catch(()=>{out.innerHTML='<div class="panel"><h2>Could not load topic sources</h2><p>Please try again, or use Web search to open results from the wider internet.</p></div>';});
+}
+</script>
+</body></html>
